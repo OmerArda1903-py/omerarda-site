@@ -92,12 +92,17 @@
   <section id="iletisim" class="section">
     <div class="container contact-box">
       <h2 class="section-title">İletişim</h2>
-      <form id="contactForm" class="contact-form">
-        <input type="text" id="nameInput" placeholder="Adın" required />
-        <input type="email" id="emailInput" placeholder="E-posta adresin" required />
-        <textarea id="messageInput" rows="4" placeholder="Mesajın..." required></textarea>
+        <form method="POST" action="" class="contact-form">
+        {% csrf_token %}
+        <input type="text" name="ad" placeholder="Adın" required />
+        <input type="email" name="email" placeholder="E-posta adresin" required />
+        <textarea name="mesaj" rows="4" placeholder="Mesajın..." required></textarea>
         <button type="submit" class="btn btn-primary">Mesaj Gönder</button>
-      </form>
+        </form>
+
+        {% if mesaj_gonderildi %}
+        <p class="form-status">Teşekkürler, mesajın güvenli bir şekilde kaydedildi!</p>
+        {% endif %}
       <p id="formStatus" class="form-status"></p>
     </div>
   </section>
